@@ -6,6 +6,16 @@ Vaidh returns short quotations with links back to their source text. Try a quest
 
 This portfolio edition runs on **eight fictional judgments** written for this demo. It includes selected research code from a larger local application. The original evaluation corpus, client files, model weights and assessment materials are excluded. No account, GPU or API key is needed for the demo.
 
+## Screenshots
+
+**Payment evidence** · Hybrid search finds the sentence supporting the claim. Expand the source to see the quotation highlighted in context.
+
+![Payment claim with the matching sentence highlighted in Northbay v. Reedvale](docs/evidence.png)
+
+| Named case · BM25 | Unknown case · Dense LSA |
+| --- | --- |
+| [![The court’s decision on the third shipment](docs/decision.png)](docs/decision.png) | [![Vaidh declines to quote an unrelated judgment for Moon v. Mars](docs/unknown.png)](docs/unknown.png) |
+
 ## Run locally
 
 Use Python 3.12. From the repository root in Windows PowerShell, run:
