@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaidh AI · Evidence search</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f7f6;margin:0;color:#102e40;font:16px/1.56 system-ui,sans-serif}
+header{background:#102a40;color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between}
+header strong{font:27px Georgia}header span{color:#81e2cd;font:14px system-ui}main{width:min(880px,91%);margin:5vh auto}
+h1{font:normal clamp(34px,5vw,48px) Georgia;margin:10px 0}p{margin:10px 0 22px;color:#506574}
+form,article{background:white;padding:20px;border:1px solid #cfddd9;border-radius:14px;margin:16px 0}
+input{width:100%;color:inherit;padding:8px 0 16px;font:18px system-ui;border:0;border-bottom:1px solid #dae3e4;margin-bottom:16px}
+button,select{font:inherit;font-size:14px;border-radius:8px;background:white;color:#174654;border:1px solid #cadbd8;padding:9px 14px;cursor:pointer}
+button:hover,select:hover{border-color:#007d71}button[type=submit]{background:#007568;color:white;border-color:#007568;padding-inline:24px}
+div{display:flex;gap:8px;flex-wrap:wrap}form div{justify-content:space-between}
+small{color:#007568;letter-spacing:.09em;font-weight:600}summary{cursor:pointer;color:#006859;font-size:14px}
+blockquote{font:22px/1.5 Georgia;margin:12px 0 18px}mark{background:#ceefe6;color:inherit}details[open] summary{margin-bottom:10px}
+section{margin-top:32px}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #088e80;outline-offset:3px}
+</style></head>
+<body><header><strong>Vaidh <span>AI</span></strong><span>● &nbsp; Local search</span></header>
+<main><small>RESEARCH LIBRARY</small><h1>Find the supporting passage</h1>
+<p>Search eight fictional judgments. Open a quotation to read it in context.</p>
+<form><input id="query" aria-label="Question" maxlength="400" placeholder="Ask about a case or contract term" required>
+<div><select id="method" aria-label="Retrieval method"><option>Hybrid</option><option value="Sparse">BM25</option><option value="Dense">Dense LSA</option></select>
+<button type="submit">Search →</button></div></form>
+<div id="examples"></div><section aria-live="polite" id="results"></section></main>
+<script>
+const form=document.querySelector('form'), query=document.querySelector('#query'), output=document.querySelector('#results');
+const make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+for(const [name,q] of [['Payment claim','What evidence supported the payment claim?'],['Northbay v. Reedvale','What did the court decide in Northbay v. Reedvale?'],['Compensation for delay','Compensation for delay'],['Unknown case','What did the court decide in Moon v. Mars?']]){
+ const button=make('button',name);button.onclick=()=>{query.value=q;form.requestSubmit()};document.querySelector('#examples').append(button)
+}
+let request=0;
+form.onsubmit=async event=>{
+ event.preventDefault();const id=++request;
+ output.textContent='Searching…';
+ try{
+ const response=await fetch('/search?'+new URLSearchParams({q:query.value,method:document.querySelector('#method').value}));
+ if(!response.ok)throw Error();
+ const data=await response.json();if(id!==request)return;
+ output.textContent=data.message;
+ for(const r of data.results){
+ const article=document.createElement('article'), details=document.createElement('details');
+ details.append(make('summary','View source · characters '+r.start+'–'+r.end),r.source.slice(0,r.start),make('mark',r.quote),r.source.slice(r.end));
+ article.append(make('small',r.title),make('blockquote',r.quote),details);output.append(article)
+ }
+ }catch{if(id===request)output.textContent='Search unavailable. Check the local server and enter a question.'}
+}
+</script></body></html>
