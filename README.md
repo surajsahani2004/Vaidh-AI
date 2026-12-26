@@ -8,6 +8,12 @@ This portfolio edition runs on **eight fictional judgments** written for this de
 
 ## Screenshots
 
+**Full local app** · The original Vaidh workspace searches 244 records across one million words. The public demo below uses eight fictional judgments and a simpler interface.
+
+![Vaidh AI homepage with legal research suggestions and six workspace sections](docs/homepage.webp)
+
+### Public demo
+
 **Payment evidence** · Hybrid search finds the sentence supporting the claim. Expand the source to see the quotation highlighted in context.
 
 ![Payment claim with the matching sentence highlighted in Northbay v. Reedvale](docs/evidence.png)
